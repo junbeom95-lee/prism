@@ -171,6 +171,7 @@
         text-align: left;
         padding: 20px;
         border-radius: 10px;
+        color: #ddd;
     }
 
     /* input, textarea */
@@ -198,7 +199,6 @@
         margin-bottom: 10px;
     }
 
-
     /* 이름 + 날짜 묶음 */
     .comment_item {
         display: flex;
@@ -215,7 +215,7 @@
 
     .comment_date {
         font-size: 0.85rem;
-        color: #aaa;
+        color: #ddd;
         margin: 0;
     }
 
@@ -346,38 +346,9 @@
             $('#comment_show').append(temp_html);
         });
 
-        // 수정 버튼 클릭 → textarea로 변환
-        // $(document).on('click', '.modify', function () {
-        //     let commentBox = $(this).closest('.comment_box');
-        //     let fixContent = commentBox.find('.content');
-        //     let oldContent = fixContent.text();
-        //
-        //     // textarea로 교체
-        //     fixContent.replaceWith(`<textarea class="edit_content">${oldContent}</textarea>`);
-        //
-        //     // 버튼 상태 변경
-        //     $(this).text("저장").removeClass("modify").addClass("save");
-        // });
-        //
-        // // 저장 버튼 클릭 → Firestore 업데이트
-        // $(document).on('click', '.save', async function () {
-        //     let commentBox = $(this).closest('.comment_box');
-        //     let id = commentBox.data('id'); // Firestore 문서 id
-        //     let newContent = commentBox.find('.edit_content').val();
-        //
-        //     try {
-        //         await updateDoc(doc(db, "comments", id), {
-        //             content: newContent
-        //         });
-        //         alert("댓글이 수정되었습니다!");
-        //         window.location.reload();
-        //     } catch (e) {
-        //         console.error("Error updating document: ", e);
-        //     }
-        // });
         $(document).on('click', '.modify', function () {
             let commentBox = $(this).closest('.comment_box');
-            let fixContent = commentBox.find('.comment_content'); // ✅ 클래스명 수정
+            let fixContent = commentBox.find('.comment_content');
             let oldContent = fixContent.text().trim();
 
             // textarea로 교체
@@ -546,22 +517,6 @@
     </div>
     <div class="comment_list" id="comment_show">
         <div id="comment_list">
-            <!-- 예시 댓글 -->
-            <!--            <div class="comment" data-id="${id}">-->
-            <!--                <div class="comment_header">-->
-            <!--                    <div class="comment_item">-->
-            <!--                        <p class="comment_name">이름</p>-->
-            <!--                        <p class="comment_date">날짜</p>-->
-            <!--                        <div class="comment_content">-->
-            <!--                            여기에 내용?-->
-            <!--                        </div>-->
-            <!--                    </div>-->
-            <!--                    <div class="button">-->
-            <!--                        <button class="modify" type="button">수정</button>-->
-            <!--                        <button class="delete" type="button">삭제</button>-->
-            <!--                    </div>-->
-            <!--                </div>-->
-            <!--            </div>-->
         </div>
     </div>
 </section>
